@@ -1,0 +1,74 @@
+#include <Arduino.h>
+#include "RTClib.h"
+#include <LiquidCrystal.h>
+
+// Inisialisasi LCD: RS=7, EN=6, D4=5, D5=4, D6=3, D7=2
+LiquidCrystal lcd(7, 6, 5, 4, 3, 2);
+
+// Inisialisasi RTC DS3231
+RTC_DS3231 rtc;
+
+// Nama hari bahasa Indonesia
+char nameDay[7][12] = {
+  "Ahad", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"
+};
+
+void setup() {
+  pinMode(8, OUTPUT); // Pin buzzer
+
+  lcd.begin(20, 4);   // LCD 20 kolom, 4 baris
+  rtc.begin();         // Mulai RTC
+
+  // Kalau RTC kehilangan daya, atur ulang ke waktu kompilasi
+  if (rtc.lostPower()) {
+    rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
+  }
+
+  // Tampilan intro saat startup
+  lcd.setCursor(0, 0);
+  lcd.print("   JAM DIGITAL   ");
+  lcd.setCursor(0, 1);
+  lcd.print("   LAB ROBOTIK   ");
+  delay(1000);
+  lcd.clear();
+}
+
+// Fungsi cetak angka 2 digit (misal: 5 → "05")
+void printAngka(int digits) {
+  if (digits < 10) {
+    lcd.print("0");
+  }
+  lcd.print(digits);
+}
+
+void loop() {
+  DateTime now = rtc.now();
+
+  // Baris 0: tampilkan hari dan tanggal
+  lcd.setCursor(2, 0);
+  lcd.print(nameDay[now.dayOfTheWeek()]);
+  lcd.print(", ");
+  printAngka(now.day());
+  lcd.print("/");
+  printAngka(now.month());
+  lcd.print("/");
+  printAngka(now.year());
+
+  // Baris 1: tampilkan jam
+  lcd.setCursor(5, 1);
+  printAngka(now.hour());
+  lcd.print(",");
+  printAngka(now.minute());
+  lcd.print(",");
+  printAngka(now.second());
+
+  // Buzzer bunyi "tik" tiap loop
+  tone(8, 1000, 50);
+
+  // Baris 3: nama sekolah
+  lcd.setCursor(2, 3);
+  lcd.print(" SMP BQ Islamic BS Bogor ");
+
+  // Update setiap 250ms
+  delay(250);
+}
