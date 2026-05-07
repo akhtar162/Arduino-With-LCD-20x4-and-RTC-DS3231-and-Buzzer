@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "author": "akhtar ganteng",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 355.8, "left": 191.4, "attrs": {} },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -88.04,
+      "left": 83.2,
+      "attrs": { "pins": "full" }
+    },
+    { "type": "wokwi-ds3231", "id": "rtc1", "top": 0, "left": 400, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 232.8,
+      "left": -36.6,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "lcd1:RS", "uno:7", "green", [] ],
+    [ "lcd1:EN", "uno:6", "green", [] ],
+    [ "lcd1:D4", "uno:5", "green", [] ],
+    [ "lcd1:D5", "uno:4", "green", [] ],
+    [ "lcd1:D6", "uno:3", "green", [] ],
+    [ "lcd1:D7", "uno:2", "green", [] ],
+    [ "lcd1:VCC", "uno:5V", "red", [] ],
+    [ "lcd1:GND", "uno:GND.1", "black", [] ],
+    [ "lcd1:A", "uno:5V", "red", [] ],
+    [ "lcd1:K", "uno:GND.1", "black", [] ],
+    [ "lcd1:RW", "uno:GND.1", "black", [] ],
+    [ "lcd1:V0", "uno:GND.1", "black", [] ],
+    [ "rtc1:VCC", "uno:5V", "red", [] ],
+    [ "rtc1:GND", "uno:GND.1", "black", [] ],
+    [ "rtc1:SDA", "uno:A4", "blue", [] ],
+    [ "rtc1:SCL", "uno:A5", "blue", [] ],
+    [ "bz1:1", "uno:8", "orange", [] ],
+    [ "bz1:2", "uno:GND.1", "black", [] ]
+  ],
+  "dependencies": {}
+}
